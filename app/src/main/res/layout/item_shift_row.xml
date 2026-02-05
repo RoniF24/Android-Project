@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="4dp"
+    android:layout_marginTop="4dp">
+
+    <TextView
+        android:id="@+id/tvShiftStart"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="From: 09:00"
+        android:padding="10dp"
+        android:background="#F0F4F8"
+        android:textColor="#2D6CB4"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=" - "
+        android:padding="4dp"
+        android:textColor="#5A6B86"/>
+
+    <TextView
+        android:id="@+id/tvShiftEnd"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="To: 14:00"
+        android:padding="10dp"
+        android:background="#F0F4F8"
+        android:textColor="#2D6CB4"
+        android:textSize="13sp" />
+
+    <ImageView
+        android:id="@+id/btnRemoveShift"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:padding="6dp"
+        android:contentDescription="Remove shift" />
+
+</LinearLayout>

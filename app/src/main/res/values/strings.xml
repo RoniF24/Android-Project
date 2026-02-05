@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">final project</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="login_title">Login</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="go_to_signup">No account? Sign Up</string>
+    <string name="book_your_appointment_in_second">Book your appointment in second</string>
+    <string name="create_account">Create account</string>
+    <string name="profile_picture">Profile picture</string>
+    <string name="choose_image">Choose image</string>
+    <string name="email">Email</string>
+    <string name="full_name">Full name</string>
+    <string name="password">Password</string>
+    <string name="sign_up">Sign up</string>
+    <string name="phone">Phone</string>
+    <string name="gender_e_g_female_male">Gender (e.g., Female/Male)</string>
+    <string name="logout">Logout</string>
+    <string name="loading">Loading...</string>
+    <string name="confirm_booking">Confirm Booking</string>
+    <string name="_11_00">11:00</string>
+    <string name="_10_00">10:00</string>
+    <string name="_09_00">09:00</string>
+    <string-array name="cancel_reasons">
+        <item>Illness</item>
+        <item>Unforeseen Event</item>
+        <item>Other</item>
+    </string-array>
+    <string name="available_times_select_date_first">Available Times (Select Date First)</string>
+</resources>

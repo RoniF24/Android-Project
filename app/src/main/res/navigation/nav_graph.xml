@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment android:id="@+id/loginFragment" android:name="com.example.finalproject.LoginFragment" tools:layout="@layout/fragment_login">
+        <action android:id="@+id/action_loginFragment_to_homeFragment" app:destination="@id/homeFragment" />
+        <action android:id="@+id/action_loginFragment_to_signupFragment" app:destination="@id/signupFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/signupFragment" android:name="com.example.finalproject.SignupFragment" tools:layout="@layout/fragment_signup">
+        <action android:id="@+id/action_signupFragment_to_loginFragment" app:destination="@id/loginFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/homeFragment" android:name="com.example.finalproject.HomeFragment" tools:layout="@layout/fragment_home">
+        <action android:id="@+id/action_homeFragment_to_bookingFragment" app:destination="@id/bookingFragment" />
+        <action android:id="@+id/action_homeFragment_to_appointmentsListFragment" app:destination="@id/appointmentsListFragment" />
+        <action android:id="@+id/action_homeFragment_to_weeklyScheduleFragment" app:destination="@id/weeklyScheduleFragment" />
+        <action android:id="@+id/action_homeFragment_to_managerConstraintsFragment" app:destination="@id/managerConstraintsFragment" />
+        <action android:id="@+id/action_homeFragment_to_loginFragment" app:destination="@id/loginFragment" />
+        <action android:id="@+id/action_homeFragment_to_myListFragment" app:destination="@id/myListFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_manageServicesFragment"
+            app:destination="@id/manageServicesFragment" />
+
+        <action
+            android:id="@+id/action_homeFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.finalproject.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/bookingFragment" android:name="com.example.finalproject.BookingFragment" tools:layout="@layout/fragment_booking">
+        <action android:id="@+id/action_bookingFragment_to_homeFragment" app:destination="@id/homeFragment" />
+        <action android:id="@+id/action_bookingFragment_to_myListFragment" app:destination="@id/myListFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/weeklyScheduleFragment" android:name="com.example.finalproject.WeeklyScheduleFragment" android:label="Weekly Schedule" tools:layout="@layout/fragment_weekly_schedule">
+        <action android:id="@+id/action_weeklyScheduleFragment_to_homeFragment" app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/managerConstraintsFragment" android:name="com.example.finalproject.ManagerConstraintsFragment" android:label="One-time Closures" tools:layout="@layout/fragment_manager_constraints">
+        <action android:id="@+id/action_managerConstraintsFragment_to_homeFragment" app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/appointmentsListFragment" android:name="com.example.finalproject.AppointmentsListFragment" tools:layout="@layout/fragment_appointments_list">
+        <action android:id="@+id/action_appointmentsListFragment_to_homeFragment" app:destination="@id/homeFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/myListFragment" android:name="com.example.finalproject.MyListFragment" android:label="MyListFragment" tools:layout="@layout/fragment_my_list">
+        <action android:id="@+id/action_myListFragment_to_homeFragment" app:destination="@id/homeFragment" />
+        <action android:id="@+id/action_myListFragment_to_bookingFragment" app:destination="@id/bookingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/manageServicesFragment"
+        android:name="com.example.finalproject.ManageServicesFragment"
+        android:label="Manage Services"
+        tools:layout="@layout/fragment_manage_services">
+        <action
+            android:id="@+id/action_manageServicesFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
+</navigation>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#EAF2FF"
+    tools:context=".SignupFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSignupTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="12dp"
+                android:text="@string/create_account"
+                android:textSize="21sp"
+                android:textColor="#1F2A44"
+                android:fontFamily="@font/playwrite_nz_basic_regular" />
+
+            <ImageView
+                android:id="@+id/ivProfile"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="12dp"
+                android:src="@mipmap/ic_launcher"
+                android:contentDescription="@string/profile_picture"
+                android:scaleType="centerCrop" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnChooseImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/choose_image"
+                android:backgroundTint="#6396C8"
+                android:textColor="#FFFFFF"
+                android:minHeight="35dp"
+                android:layout_marginTop="5dp"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRemoveImage"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Remove Image"
+                android:textColor="#FF5252"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/etFullName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/full_name"
+                android:inputType="textPersonName"
+                android:padding="14dp"
+                android:fontFamily="@font/playwrite_nz_basic_regular"
+                android:backgroundTint="#2D6CB4" />
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/email"
+                android:inputType="textEmailAddress"
+                android:padding="14dp"
+                android:fontFamily="@font/playwrite_nz_basic_regular"
+                android:backgroundTint="#2D6CB4" />
+
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/phone"
+                android:inputType="phone"
+                android:padding="14dp"
+                android:fontFamily="@font/playwrite_nz_basic_regular"
+                android:backgroundTint="#2D6CB4" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Gender"
+                android:textColor="#1F2A44"
+                android:fontFamily="@font/playwrite_nz_basic_regular" />
+
+            <RadioGroup
+                android:id="@+id/rgGender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <RadioButton android:id="@+id/rbFemale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Female" />
+                <RadioButton android:id="@+id/rbMale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="18dp" android:text="Male" />
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/password"
+                android:inputType="textPassword"
+                android:padding="14dp"
+                android:fontFamily="@font/playwrite_nz_basic_regular"
+                android:backgroundTint="#2D6CB4" />
+
+            <CheckBox
+                android:id="@+id/cbIsManager"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="I am a Business Owner"
+                android:fontFamily="@font/playwrite_nz_basic_regular" />
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:visibility="gone"
+                android:indeterminateTint="#2D6CB4" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSignup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/sign_up"
+                android:fontFamily="@font/playwrite_nz_basic_regular"
+                android:backgroundTint="#6396C8"
+                app:cornerRadius="16dp" />
+
+            <TextView
+                android:id="@+id/tvGoToLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp"
+                android:text="Already have an account? Login"
+                android:textColor="#2D6CB4" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
