@@ -34,11 +34,14 @@ public class ProfileFragment extends Fragment {
 
     private FirebaseAuth auth;
     private FirebaseFirestore db;
-    private EditText etFullName, etEmail, etPhone;
+
+    private EditText etFullName, etEmail, etPhone, etBusinessAddress, etBusinessPhone;
     private ImageView imgProfile;
+    private View layoutBusinessInfo;
     private ProgressBar progressBar;
     private MaterialButton btnUpdate;
     private Uri newImageUri;
+    private boolean isUserManager = false;
 
     private final ActivityResultLauncher<String> pickImageLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
@@ -55,11 +58,15 @@ public class ProfileFragment extends Fragment {
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
-        // Initialize UI
+        imgProfile = view.findViewById(R.id.imgProfile);
         etFullName = view.findViewById(R.id.etFullName);
         etEmail = view.findViewById(R.id.etEmail);
         etPhone = view.findViewById(R.id.etPhone);
-        imgProfile = view.findViewById(R.id.imgProfile);
+
+        etBusinessAddress = view.findViewById(R.id.etBusinessAddress);
+        etBusinessPhone = view.findViewById(R.id.etBusinessPhone);
+        layoutBusinessInfo = view.findViewById(R.id.layoutBusinessInfo);
+
         progressBar = view.findViewById(R.id.progressBar);
         btnUpdate = view.findViewById(R.id.btnUpdateProfile);
 
@@ -67,7 +74,6 @@ public class ProfileFragment extends Fragment {
         MaterialButton btnChangeImage = view.findViewById(R.id.btnChangeImage);
         MaterialButton btnResetPassword = view.findViewById(R.id.btnResetPassword);
 
-        // Lock email field as it shouldn't be edited here
         etEmail.setEnabled(false);
 
         loadUserData();
@@ -90,6 +96,14 @@ public class ProfileFragment extends Fragment {
                 etEmail.setText(doc.getString("email"));
                 etPhone.setText(doc.getString("phone"));
 
+                // Sync: Use 'isManager' to match HomeFragment
+                isUserManager = doc.getBoolean("isManager") != null && doc.getBoolean("isManager");
+                if (isUserManager) {
+                    if (layoutBusinessInfo != null) layoutBusinessInfo.setVisibility(View.VISIBLE);
+                    if (etBusinessAddress != null) etBusinessAddress.setText(doc.getString("businessAddress"));
+                    if (etBusinessPhone != null) etBusinessPhone.setText(doc.getString("businessPhone"));
+                }
+
                 String photoUrl = doc.getString("photoUrl");
                 if (photoUrl != null && !photoUrl.isEmpty()) {
                     try {
@@ -104,42 +118,33 @@ public class ProfileFragment extends Fragment {
         });
     }
 
-    // Check if user input is valid
     private boolean isInputValid() {
         String name = etFullName.getText().toString().trim();
         String phone = etPhone.getText().toString().trim();
         boolean isValid = true;
 
-        if (name.isEmpty()) {
-            etFullName.setError("Name is required");
+        if (name.isEmpty() || !name.contains(" ")) {
+            etFullName.setError("Full name required");
             isValid = false;
-        } else if (!name.contains(" ")) {
-            etFullName.setError("Enter full name (First and Last)");
+        }
+        if (!phone.matches("^0[0-9]{9}$")) {
+            etPhone.setError("10-digit phone required");
             isValid = false;
         }
 
-        if (phone.isEmpty()) {
-            etPhone.setError("Phone is required");
-            isValid = false;
-        } else if (!phone.matches("^0[0-9]{9}$")) {
-            etPhone.setError("Enter a valid 10-digit phone number");
-            isValid = false;
+        if (isUserManager && etBusinessAddress != null) {
+            if (etBusinessAddress.getText().toString().trim().isEmpty()) {
+                etBusinessAddress.setError("Business address required");
+                isValid = false;
+            }
         }
 
         return isValid;
     }
 
     private void updateProfileData() {
-        // Clear errors before check
-        etFullName.setError(null);
-        etPhone.setError(null);
-
         if (!isInputValid()) return;
 
-        FirebaseUser user = auth.getCurrentUser();
-        if (user == null) return;
-
-        // UI Feedback: Show loading and disable button
         progressBar.setVisibility(View.VISIBLE);
         btnUpdate.setEnabled(false);
 
@@ -147,12 +152,16 @@ public class ProfileFragment extends Fragment {
         updates.put("fullName", etFullName.getText().toString().trim());
         updates.put("phone", etPhone.getText().toString().trim());
 
+        if (isUserManager) {
+            updates.put("businessAddress", etBusinessAddress.getText().toString().trim());
+            updates.put("businessPhone", etBusinessPhone.getText().toString().trim());
+        }
+
         if (newImageUri != null) {
             updates.put("photoUrl", imageUriToBase64(newImageUri));
         }
 
-        // Save to Firestore
-        db.collection("Users").document(user.getUid()).update(updates)
+        db.collection("Users").document(auth.getCurrentUser().getUid()).update(updates)
                 .addOnSuccessListener(aVoid -> {
                     progressBar.setVisibility(View.GONE);
                     Toast.makeText(getContext(), "Profile updated!", Toast.LENGTH_SHORT).show();
@@ -161,7 +170,7 @@ public class ProfileFragment extends Fragment {
                 .addOnFailureListener(e -> {
                     progressBar.setVisibility(View.GONE);
                     btnUpdate.setEnabled(true);
-                    Toast.makeText(getContext(), "Update failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Update failed", Toast.LENGTH_SHORT).show();
                 });
     }
 
@@ -176,8 +185,7 @@ public class ProfileFragment extends Fragment {
         try {
             Bitmap bitmap = MediaStore.Images.Media.getBitmap(requireContext().getContentResolver(), uri);
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            // Compress for performance
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 25, out);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 25, out); // Efficiency
             return Base64.encodeToString(out.toByteArray(), Base64.DEFAULT);
         } catch (Exception e) { return ""; }
     }

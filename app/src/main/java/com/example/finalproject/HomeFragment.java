@@ -1,7 +1,9 @@
 package com.example.finalproject;
 
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
 import android.view.LayoutInflater;
@@ -34,6 +36,9 @@ public class HomeFragment extends Fragment {
     private FirebaseFirestore db;
     private boolean isManager = false;
 
+    private TextView tvBusinessAddressHome, tvBusinessPhoneHome;
+    private MaterialCardView cardBusinessInfo;
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
@@ -41,7 +46,6 @@ public class HomeFragment extends Fragment {
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
-        // Initialize UI components
         MaterialCardView cardProfileHeader = view.findViewById(R.id.cardProfileHeader);
         TextView tvProfileName = view.findViewById(R.id.tvProfileName);
         ImageView imgProfileHome = view.findViewById(R.id.imgProfileHome);
@@ -49,6 +53,10 @@ public class HomeFragment extends Fragment {
         TextView tvNextAppointmentInfo = view.findViewById(R.id.tvNextAppointmentInfo);
         TextView tvBookNowLabel = view.findViewById(R.id.tvBookNowLabel);
         TextView tvMyAppointmentsLabel = view.findViewById(R.id.tvMyAppointmentsLabel);
+
+        tvBusinessAddressHome = view.findViewById(R.id.tvBusinessAddressHome);
+        tvBusinessPhoneHome = view.findViewById(R.id.tvBusinessPhoneHome);
+        cardBusinessInfo = view.findViewById(R.id.cardBusinessInfo);
 
         MaterialCardView cardBookNow = view.findViewById(R.id.cardBookNow);
         MaterialCardView cardMyAppointments = view.findViewById(R.id.cardMyAppointments);
@@ -63,12 +71,11 @@ public class HomeFragment extends Fragment {
             db.collection("Users").document(uid).get().addOnSuccessListener(doc -> {
                 if (doc.exists()) {
                     String fullName = doc.getString("fullName");
-                    String photoUrlBase64 = doc.getString("photoUrl"); // Get Base64 string
+                    String photoUrlBase64 = doc.getString("photoUrl");
 
                     tvWelcome.setText("Hello, " + fullName + "!");
                     tvProfileName.setText(fullName != null ? fullName : "User");
 
-                    // Decode and set profile image
                     if (photoUrlBase64 != null && !photoUrlBase64.isEmpty()) {
                         try {
                             byte[] decodedString = Base64.decode(photoUrlBase64, Base64.DEFAULT);
@@ -82,9 +89,9 @@ public class HomeFragment extends Fragment {
                     Boolean managerFlag = doc.getBoolean("isManager");
                     isManager = (managerFlag != null && managerFlag);
 
-                    // Manager UI Logic
                     if (isManager) {
                         cardUpcoming.setVisibility(View.GONE);
+                        cardBusinessInfo.setVisibility(View.GONE);
                         cardConstraints.setVisibility(View.VISIBLE);
                         cardManageServices.setVisibility(View.VISIBLE);
                         tvBookNowLabel.setText("Weekly Schedule");
@@ -93,6 +100,7 @@ public class HomeFragment extends Fragment {
                         cardConstraints.setVisibility(View.GONE);
                         cardManageServices.setVisibility(View.GONE);
                         checkUpcomingAppointment(tvNextAppointmentInfo, cardUpcoming);
+                        loadBusinessDetails();
                         tvBookNowLabel.setText("Book Now");
                         tvMyAppointmentsLabel.setText("My List");
                     }
@@ -100,7 +108,15 @@ public class HomeFragment extends Fragment {
             });
         }
 
-        // Navigation Listeners
+        tvBusinessPhoneHome.setOnClickListener(v -> {
+            String phone = tvBusinessPhoneHome.getText().toString();
+            if (!phone.isEmpty() && !phone.contains("set") && !phone.contains("Loading")) {
+                Intent intent = new Intent(Intent.ACTION_DIAL);
+                intent.setData(Uri.parse("tel:" + phone));
+                startActivity(intent);
+            }
+        });
+
         cardProfileHeader.setOnClickListener(v ->
                 Navigation.findNavController(v).navigate(R.id.action_homeFragment_to_profileFragment));
 
@@ -135,6 +151,28 @@ public class HomeFragment extends Fragment {
         });
 
         return view;
+    }
+
+    private void loadBusinessDetails() {
+        db.collection("Users")
+                .whereEqualTo("isManager", true)
+                .limit(1)
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    if (!querySnapshot.isEmpty()) {
+                        DocumentSnapshot managerDoc = querySnapshot.getDocuments().get(0);
+
+                        // Sync: Keys must match ProfileFragment updates
+                        String address = managerDoc.getString("businessAddress");
+                        String phone = managerDoc.getString("businessPhone");
+
+                        tvBusinessAddressHome.setText(address != null && !address.isEmpty() ? address : "Address not set");
+                        tvBusinessPhoneHome.setText(phone != null && !phone.isEmpty() ? phone : "Phone not set");
+                        cardBusinessInfo.setVisibility(View.VISIBLE);
+                    } else {
+                        cardBusinessInfo.setVisibility(View.GONE);
+                    }
+                });
     }
 
     private void checkUpcomingAppointment(TextView tvInfo, View card) {

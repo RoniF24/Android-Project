@@ -10,6 +10,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardProfileHeader"
             android:layout_width="match_parent"
@@ -65,10 +66,8 @@
                     android:layout_height="24dp"
                     android:src="@android:drawable/ic_menu_edit"
                     app:tint="#2D6CB4" />
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
 
         <TextView
             android:id="@+id/tvWelcome"
@@ -94,7 +93,7 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="20dp"
             app:cardElevation="4dp"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="16dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -107,6 +106,57 @@
                     android:text="Checking status..."
                     android:textColor="#1F2A44"
                     android:textSize="18sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardBusinessInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Contact &amp; Location"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#2D6CB4"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView
+                    android:id="@+id/tvBusinessAddressHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Loading address..."
+                    android:textSize="16sp"
+                    android:textColor="#1F2A44"
+                    android:drawableStart="@android:drawable/ic_menu_directions"
+                    android:drawablePadding="12dp"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:id="@+id/tvBusinessPhoneHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Loading phone..."
+                    android:textSize="16sp"
+                    android:textColor="#2D6CB4"
+                    android:textStyle="bold"
+                    android:drawableStart="@android:drawable/ic_menu_call"
+                    android:drawablePadding="12dp"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

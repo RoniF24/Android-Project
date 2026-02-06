@@ -125,15 +125,15 @@ public class BookingFragment extends Fragment {
     }
 
     private void refreshAvailableSlots(GridLayout grid, String dayName) {
-        grid.removeAllViews();
-        if (totalMinutes == 0 || selectedDate.isEmpty()) return;
+        // הניקוי כאן הוסר ועבר למקום בטוח יותר ב-generateTimeSlots
+        if (totalMinutes == 0 || selectedDate.isEmpty()) {
+            grid.removeAllViews();
+            return;
+        }
 
         String closureKey = formatToClosureKey(selectedDate);
 
-        // 1. בדיקת החרגות (Closures) בעדיפות ראשונה
         db.collection("Closures").document(closureKey).get().addOnSuccessListener(closureDoc -> {
-
-            // מקרה שבו היום סגור לחלוטין
             if (closureDoc.exists() && closureDoc.getBoolean("isClosedFullDay") != null && closureDoc.getBoolean("isClosedFullDay")) {
                 showClosedStatusOnGrid(grid, "Sorry, we are closed on this date (Holiday/Vacation) 🌸");
                 return;
@@ -149,12 +149,9 @@ public class BookingFragment extends Fragment {
 
             final List<Map<String, String>> finalBlocked = blockedRanges;
 
-            // 2. קביעת שעות העבודה הבסיסיות: מיוחדות או רגילות
             if (specialShifts != null && !specialShifts.isEmpty()) {
-                // יש שעות עבודה מיוחדות להיום
                 fetchBookedAndGenerate(specialShifts, finalBlocked, grid);
             } else {
-                // אין שעות מיוחדות - נשתמש בלו"ז השבועי הרגיל
                 db.collection("BusinessSettings").document("weekly_regular").get().addOnSuccessListener(doc -> {
                     if (doc.exists()) {
                         Map<String, Object> dayData = (Map<String, Object>) doc.get(dayName);
@@ -199,6 +196,9 @@ public class BookingFragment extends Fragment {
     }
 
     private void generateTimeSlots(List<Map<String, String>> shifts, List<Map<String, String>> blockedRanges, GridLayout grid, List<String> bookedTimes) {
+        // [תיקון הבאג]: מנקים את ה-Grid ממש לפני שמתחילים לצייר את הכפתורים
+        grid.removeAllViews();
+
         Calendar now = Calendar.getInstance();
         int currentTimeTotalMins = (now.get(Calendar.HOUR_OF_DAY) * 60) + now.get(Calendar.MINUTE);
         String todayDate = now.get(Calendar.DAY_OF_MONTH) + "/" + (now.get(Calendar.MONTH) + 1) + "/" + now.get(Calendar.YEAR);
@@ -212,16 +212,13 @@ public class BookingFragment extends Fragment {
                 String timeLabel = minutesToTime(current);
                 int currentEnd = current + totalMinutes;
 
-                // 1. סינון תורים תפוסים
                 if (bookedTimes.contains(timeLabel)) continue;
 
-                // 2. סינון תורים שחופפים לטווח חסום (הפסקה)
                 boolean isBlocked = false;
                 if (blockedRanges != null) {
                     for (Map<String, String> range : blockedRanges) {
                         int bStart = timeToMinutes(range.get("startTime"));
                         int bEnd = timeToMinutes(range.get("endTime"));
-                        // בדיקת חפיפה: האם התור מתחיל לפני סוף החסימה ומסתיים אחרי תחילתה?
                         if (current < bEnd && currentEnd > bStart) {
                             isBlocked = true;
                             break;
@@ -249,6 +246,7 @@ public class BookingFragment extends Fragment {
         }
     }
 
+    // יתר הפונקציות (timeToMinutes, loadExistingAppointmentData וכו') נשארות ללא שינוי...
     private String formatToClosureKey(String date) {
         try {
             SimpleDateFormat in = new SimpleDateFormat("d/M/yyyy", Locale.ENGLISH);
